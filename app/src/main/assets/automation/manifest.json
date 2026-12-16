@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "YAKOOB Automation Bridge",
+  "version": "1.0.0",
+  "description": "User-controlled DOM automation bridge for YAKOOB SMART ENGINE.",
+  "browser_specific_settings": {
+    "gecko": { "id": "automation@yakoob.smartengine", "strict_min_version": "128.0" }
+  },
+  "permissions": [
+    "geckoViewAddons",
+    "nativeMessaging",
+    "nativeMessagingFromContent",
+    "webRequest",
+    "<all_urls>"
+  ],
+  "background": { "scripts": ["background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["automation-core.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
