@@ -228,7 +228,7 @@ class BrowserEngine(context: Context) : AutomationDriver {
         pendingCommands.clear()
         pendingResults.values.forEach { it.cancel() }
         pendingResults.clear()
-        runtime.close()
+        runtime.shutdown()
     }
 
     private fun safeDisplayUrl(raw: String): String = runCatching {
