@@ -1,0 +1,7 @@
+{
+  "name": "yakoob-smart-engine-tests",
+  "private": true,
+  "scripts": {
+    "test:core": "node --test tests/automation-core.test.cjs"
+  }
+}

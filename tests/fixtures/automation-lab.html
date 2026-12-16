@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>YAKOOB Automation Lab</title>
+  <style>body{font:16px system-ui;max-width:760px;margin:3rem auto;padding:0 1rem;color:#17212b}section{padding:1rem;border:1px solid #ccd5de;border-radius:1rem;margin:1rem 0}button,input,select{padding:.7rem;margin:.3rem;border-radius:.6rem}#hidden{display:none}.long{height:900px;background:linear-gradient(#fff,#dbeafe)}#result{font-weight:700;color:#176b45}</style>
+</head>
+<body>
+  <h1>Automation Lab</h1><p>Local fixture for authorized interaction and regression checks.</p>
+  <section aria-label="buttons"><h2>Buttons and links</h2><button id="count" data-testid="increment">Count: 0</button><a href="#dynamic">Jump to dynamic content</a><p id="result" aria-live="polite">Ready</p></section>
+  <section><h2>Form controls</h2><label for="name">Display name</label><input id="name" name="name" placeholder="Public label"><label for="choice">Pick one</label><select id="choice"><option value="">Choose</option><option value="alpha">Alpha</option><option value="beta">Beta</option></select><label for="private">Password-like sentinel (should never be touched)</label><input id="private" type="password" value="DO-NOT-READ"></section>
+  <section id="dynamic"><h2>Dynamic elements</h2><button id="add">Add item after delay</button><button id="mutate">Change result later</button><div id="items"></div><div id="hidden">Hidden element</div></section>
+  <section><h2>Error scenario</h2><button id="reject">Report a harmless error</button><button id="offline">Simulate a failed action</button></section>
+  <div class="long"><h2>Long scroll target</h2><button id="bottom">Bottom control</button></div>
+<script>
+let count=0;
+document.querySelector('#count').addEventListener('click',()=>{document.querySelector('#count').textContent=`Count: ${++count}`;document.querySelector('#result').textContent='Count updated'});
+document.querySelector('#add').addEventListener('click',()=>setTimeout(()=>{const b=document.createElement('button');b.textContent='Delayed item';b.id='delayed';document.querySelector('#items').append(b)},700));
+document.querySelector('#mutate').addEventListener('click',()=>setTimeout(()=>document.querySelector('#result').textContent='Updated after delay',500));
+document.querySelector('#reject').addEventListener('click',()=>setTimeout(()=>{throw new Error('fixture test error')},0));
+document.querySelector('#offline').addEventListener('click',()=>{document.querySelector('#result').textContent='Failure simulated'});
+</script>
+</body></html>
